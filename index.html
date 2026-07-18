@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rocware Intelligent Customer Service Customizer</title>
+    <style>
+        /* 1. Global Reset & Apple System Font Stack */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* 2. Main Card Container */
+        .container {
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 45px;
+            width: 100%;
+            max-width: 720px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.01);
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            text-align: center;
+            margin-bottom: 12px;
+            color: #2c3e50;
+        }
+
+        .brand-blue {
+            color: #1c60ff;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #8e8e93;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        /* 3. Input Layout Grid - 高级双列网格 */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-row {
+            background: #ffffff;
+            border: 1px solid #f2f2f5;
+            border-radius: 16px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.015);
+        }
+
+        .icon-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            margin-right: 14px;
+        }
+
+        .icon-box svg {
+            width: 22px;
+            height: 22px;
+            fill: #c2b29a;
+        }
+
+        .content-box {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-box label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .content-box label span {
+            color: #c2b29a;
+            font-weight: 700;
+            margin-right: 4px;
+        }
+
+        .content-box input, .content-box select {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 15px;
+            color: #1d1d1f;
+            background: transparent;
+            padding: 2px 0;
+        }
+
+        .content-box select {
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+
+        .arrow-box {
+            color: #bcbcc2;
+            font-size: 13px;
+            padding-left: 6px;
+        }
+
+        /* 4. CTA Button */
+        #submitBtn {
+            width: 100%;
+            height: 58px;
+            background: linear-gradient(90deg, #f3ece6 0%, #e7d9cd 100%);
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #5c4d43;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6px 0 32px;
+            margin-top: 10px;
+            box-shadow: 0 10px 25px rgba(231, 217, 205, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-circle {
+            width: 46px;
+            height: 46px;
+            background: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-circle svg {
+            width: 18px;
+            height: 18px;
+            fill: #c2b29a;
+        }
+
+        /* 5. Solution Output Area */
+        #resultContainer {
+            margin-top: 36px;
+            padding-top: 24px;
+            border-top: 1px solid #f2f2f5;
+        }
+
+        h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .orange-bar {
+            display: inline-block;
+            width: 3px;
+            height: 16px;
+            background-color: #d9944a;
+            border-radius: 2px;
+            margin-right: 8px;
+        }
+
+        #solutionOutput {
+            padding: 24px;
+            background: #f8f9fa;
+            border: 1px solid #f2f2f5;
+            border-radius: 16px;
+        }
+
+        .room-tag {
+            color: #1c60ff;
+            font-weight: 700;
+            font-size: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* 🏷 产品精细化多清单导航标签组 */
+        .product-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            background: #ffffff;
+            border: 1px solid #e2e2e7;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1d1d1f;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            background: #f5f5f7;
+        }
+
+        .tab-btn.active {
+            background: #1c60ff;
+            color: #ffffff;
+            border-color: #1c60ff;
+            box-shadow: 0 4px 12px rgba(28, 96, 255, 0.15);
+        }
+
+        /* 👥 统一融合单视窗产品卡片布局 */
+        .product-card {
+            background: #ffffff;
+            border: 1px solid #e2e2e7;
+            border-radius: 18px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 6px;
+        }
+
+        .product-desc {
+            font-size: 13px;
+            color: #8e8e93;
+            margin-bottom: 16px;
+            min-height: 32px;
+        }
+
+        /* 🖼 可点击交互的独立图片视窗 */
+        .image-container {
+            width: 100%;
+            height: 240px;
+            background: #f5f5f7;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            border: 1px solid #f2f2f5;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.2s ease;
+        }
+
+        .image-container:hover img {
+            transform: scale(1.02);
+        }
+
+        /* 🏷 页码浮动标签 */
+        .image-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 12px;
+            backdrop-filter: blur(4px);
+            pointer-events: none;
+        }
+
+        /* 精致优化的苹果风滑动按钮胶囊 */
+        .click-hint {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(28, 96, 255, 0.9);
+            color: #ffffff;
+            font-size: 11px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+            pointer-events: none;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 4px 12px rgba(28, 96, 255, 0.2);
+            white-space: nowrap;
+            letter-spacing: 0.3px;
+        }
+
+        /* 🌐 官网规格跳转链接 */
+        .official-btn {
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 42px;
+            background: #ffffff;
+            border: 1px solid #1c60ff;
+            color: #1c60ff;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .official-btn:hover {
+            background: rgba(28, 96, 255, 0.05);
+        }
+
+        .sync-badge {
+            font-size: 11px;
+            background: rgba(46, 204, 113, 0.1);
+            color: #2ecc71;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-left: auto;
+            font-weight: 600;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2><span class="brand-blue">Rocware</span>Solution Customizer</h2>
+        <div class="subtitle">Enter your details and room requirements to see matching products instantly.</div>
+        
+        <form id="demandForm">
+            <div class="form-grid">
+                
+                <!-- 01. Room Area -->
+                <div class="input-row">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 17h2v-2H7v2zm0-4h2v-2H7v2zm0-4h2V7H7v2zm4 8h2v-2h-2v2zm0-4h2v-2h-2v2zm0-4h2V7h-2v2zm4 8h2v-2h-2v2zm4-4h2v-2h-2v2zm4-4h2V7h-2v2z"/></svg>
+                    </div>
+                    <div class="content-box">
+                        <label><span>01</span> Room Area (m²)</label>
+                        <input type="number" id="roomArea" placeholder="e.g., 6" required min="1">
+                    </div>
+                    <div class="arrow-box">❯</div>
+                </div>
+
+                <!-- 02. Capacity -->
+                <div class="input-row">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                    </div>
+                    <div class="content-box">
+                        <label><span>02</span> Capacity (Persons)</label>
+                        <input type="number" id="roomPeople" placeholder="e.g., 2" required min="1">
+                    </div>
+                    <div class="arrow-box">❯</div>
+                </div>
+
+                <!-- 03. BYOD Preference -->
+                <div class="input-row">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>
+                    </div>
+                    <div class="content-box">
+                        <label><span>03</span> BYOD Connection</label>
+                        <select id="byodType" required>
+                            <option value="" disabled selected hidden>Select preference</option>
+                            <option value="Wired">Wired BYOD</option>
+                            <option value="Wireless">Wireless BYOD</option>
+                        </select>
+                    </div>
+                    <div class="arrow-box">∨</div>
+                </div>
+
+                <!-- 04. Company Name -->
+                <div class="input-row">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+                    </div>
+                    <div class="content-box">
+                        <label><span>04</span> Company Name</label>
+                        <input type="text" id="companyName" placeholder="e.g., Rocware Global" required>
+                    </div>
+                    <div class="arrow-box">❯</div>
+                </div>
+
+                <!-- 05. Contact Person -->
+                <div class="input-row">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    </div>
+                    <div class="content-box">
+                        <label><span>05</span> Contact Person</label>
+                        <input type="text" id="contactPerson" placeholder="e.g., John Doe" required>
+                    </div>
+                    <div class="arrow-box">❯</div>
+                </div>
+
+                <!-- 06. Contact Info -->
+                <div class="input-row">
+                    <div class="icon-box">
+                        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    </div>
+                    <div class="content-box">
+                        <label><span>06</span> Email / Telephone</label>
+                        <input type="text" id="contactInfo" placeholder="e.g., contact@domain.com" required>
+                    </div>
+                    <div class="arrow-box">❯</div>
+                </div>
+
+            </div>
+
+            <button type="submit" id="submitBtn">
+                <span id="btnText">Generate Solution & Connect</span>
+                <div class="btn-circle">
+                    <svg id="btnIcon" viewBox="0 0 24 24"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+                </div>
+            </button>
+        </form>
+
+        <div id="resultContainer">
+            <h3>
+                <span class="orange-bar"></span>Recommended Matching Products
+                <span class="sync-badge" id="syncStatus">✓ Leads Saved to Lark Base</span>
+            </h3>
+            <div id="solutionOutput">
+                <div style="color: #8e8e93; text-align: center; padding: 20px 0;">
+                    Please enter your requirement and contact parameters above to fetch customer service graphics...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 📁 聚合超级图床直链矩阵（包含最新配置的真实 RB10 图库）
+        const assetMatrix = {
+            "Huddle Room": [
+                {
+                    id: "rb10lite",
+                    name: "Rocware RB10 Lite",
+                    desc: "All-in-one USB audio/video bar perfect for small spaces.",
+                    officialUrl: "https://www.rocware.com", 
+                    images: [
+                        "https://pic.imgdd.cc/i/033rWhNhe2Z0YVqCxzwxsH.webp",
+                        "https://pic.imgdd.cc/i/033rWhNwATSywJYHVC0znT.webp",
+                        "https://pic.imgdd.cc/i/033rWhNOXW7p9EbIz0O3LC.webp"
+                    ]
+                },
+                {
+                    id: "rc360pro",
+                    name: "Rocware RC360 Pro",
+                    desc: "360° Panoramic camera bringing full room visibility.",
+                    officialUrl: "https://www.rocware.com", 
+                    images: [
+                        "https://pic.imgdd.cc/i/033rWhNp3VHatQolFH2DI7.webp",
+                        "https://pic.imgdd.cc/i/033rWhNmWAiy0A4GJPYJsj.webp",
+                        "https://pic.imgdd.cc/i/033rWhOhFjWumSGIJDvpxU.webp"
+                    ]
+                }
+            ],
+            "Small Meeting Room": [
+                {
+                    id: "rb10",
+                    name: "Rocware RB10",
+                    desc: "Standard intelligent conference video bar with auto-framing.",
+                    officialUrl: "https://www.rocware.com",
+                    images: [
+                        "https://pic.imgdd.cc/i/033rYHoMaO6l3gVSQF4l3d.png",  // RB10_01主图
+                        "https://pic.imgdd.cc/i/033rYHnvUEBHc0ufLxczvF.webp", // RB10_02.jpg
+                        "https://pic.imgdd.cc/i/033rYHo9WZJX7CTRf53rsg.webp"  // RB10-_03.jpg
+                    ]
+                }
+            ],
+            "Medium Meeting Room": [
+                {
+                    id: "rc821u",
+                    name: "RC821U PTZ + A10W Mic System",
+                    desc: "Pro PTZ camera paired with high-quality wireless mics.",
+                    officialUrl: "https://www.rocware.com",
+                    images: [
+                        "https://pic.imgdd.cc/i/033rWhNwATSywJYHVC0znT.webp",
+                        "https://pic.imgdd.cc/i/033rWhNp3VHatQolFH2DI7.webp"
+                    ]
+                }
+            ],
+            "Large Meeting Room": [
+                {
+                    id: "rc941sys",
+                    name: "RC941 + RM702 + S22 Premium System",
+                    desc: "Flagship tracking camera, ceiling mics, and line-array speakers.",
+                    officialUrl: "https://www.rocware.com",
+                    images: [
+                        "https://pic.imgdd.cc/i/033rWhNOXW7p9EbIz0O3LC.webp",
+                        "https://pic.imgdd.cc/i/033rWhNmWAiy0A4GJPYJsj.webp"
+                    ]
+                }
+            ]
+        };
+
+        let currentProducts = [];
+        let activeProductIndex = 0;
+        let activeImageIndex = 0;
+        let globalRoomTier = "";
+
+        function renderUnifiedSolution() {
+            if (!currentProducts || currentProducts.length === 0) return;
+
+            let tabsHTML = '';
+            currentProducts.forEach((prod, idx) => {
+                tabsHTML += `
+                    <button type="button" class="tab-btn ${idx === activeProductIndex ? 'active' : ''}" onclick="switchProduct(${idx})">
+                        ${prod.name}
+                    </button>
+                `;
+            });
+
+            const activeProd = currentProducts[activeProductIndex];
+            const totalImages = activeProd.images.length;
+            const isSlider = totalImages > 1;
+
+            let solutionHTML = `
+                <div class="room-tag">Matching Suite: ${globalRoomTier}</div>
+                
+                ${currentProducts.length > 1 ? `<div class="product-tabs">${tabsHTML}</div>` : ''}
+                
+                <div class="product-card">
+                    <div class="product-name">${activeProd.name}</div>
+                    <div class="product-desc">${activeProd.desc}</div>
+                    
+                    <!-- 统一点击框 -->
+                    <div class="image-container" ${isSlider ? `onclick="cycleUnifiedImage()"` : 'style="cursor: default;"'}>
+                        ${isSlider ? '<div class="click-hint">Click to slide ❯</div>' : ''}
+                        <img id="unifiedImg" src="${activeProd.images[activeImageIndex]}" alt="${activeProd.name}">
+                        ${isSlider ? `<div class="image-badge" id="unifiedBadge">${activeImageIndex + 1} / ${totalImages}</div>` : ''}
+                    </div>
+
+                    <a href="${activeProd.officialUrl}" target="_blank" class="official-btn">🌐 View Specifications</a>
+                </div>
+            `;
+
+            document.getElementById('solutionOutput').innerHTML = solutionHTML;
+        }
+
+        window.switchProduct = function(idx) {
+            activeProductIndex = idx;
+            activeImageIndex = 0;
+            renderUnifiedSolution();
+        };
+
+        window.cycleUnifiedImage = function() {
+            const activeProd = currentProducts[activeProductIndex];
+            const totalImages = activeProd.images.length;
+            if (totalImages <= 1) return;
+
+            activeImageIndex = (activeImageIndex + 1) % totalImages;
+            
+            document.getElementById('unifiedImg').src = activeProd.images[activeImageIndex];
+            document.getElementById('unifiedBadge').innerText = `${activeImageIndex + 1} / ${totalImages}`;
+        };
+
+        document.getElementById('demandForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const area = parseFloat(document.getElementById('roomArea').value);
+            const people = parseInt(document.getElementById('roomPeople').value);
+            const byodSelection = document.getElementById('byodType').value;
+            const companyName = document.getElementById('companyName').value;
+            const contactPerson = document.getElementById('contactPerson').value;
+            const contactInfo = document.getElementById('contactInfo').value;
+
+            let roomTier = "";
+            if (area < 8) {
+                roomTier = "Huddle Room";
+            } else if (area < 15) {
+                roomTier = "Small Meeting Room";
+            } else if (area < 30) {
+                roomTier = "Medium Meeting Room";
+            } else {
+                roomTier = "Large Meeting Room";
+            }
+
+            currentProducts = assetMatrix[roomTier];
+            globalRoomTier = roomTier;
+            activeProductIndex = 0;
+            activeImageIndex = 0;
+
+            renderUnifiedSolution();
+
+            try {
+                // 🚀 正式修改：不再直连飞书 Webhook 暴露密钥，而是请求 Vercel 本地 Serverless 路由
+                await fetch('/api/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        timestamp: new Date().toISOString(),
+                        roomArea: area,
+                        expectedCapacity: people,
+                        preferredByodInput: byodSelection,
+                        calculatedRoomTier: roomTier,
+                        companyName: companyName,
+                        contactPerson: contactPerson,
+                        contactInfo: contactInfo
+                    })
+                });
+                document.getElementById('syncStatus').style.display = "inline-block";
+            } catch (err) {
+                console.error("Lark Base interface exception:", err);
+            }
+        });
+    </script>
+</body>
+</html>
